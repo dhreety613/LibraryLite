@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LibraryLite</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500&family=Crimson+Pro&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Cover -->
+<div id="book-cover" class="cover">
+    <div class="cover-content">
+        <h1 class="book-title">LibraryLite</h1>
+        <p class="book-subtitle">“Knowledge is golden, even in code.”</p>
+    </div>
+</div>
+
+<!-- Inside Pages -->
+<div id="book-inner" class="hidden">
+    <div class="page">
+        <h1 class="page-title">📚 LibraryLite Dashboard</h1>
+        <hr>
+        <h2>Available Books</h2>
+        <ul>
+            {% for b in books %}
+            <li><strong>{{ b.title }}</strong> by {{ b.author }} — <em>{{ b.copies }} copies</em></li>
+            {% else %}
+            <li>No books added yet.</li>
+            {% endfor %}
+        </ul>
+
+        <h2>Members</h2>
+        <ul>
+            {% for m in members %}
+            <li>{{ m.name }} ({{ m.email }})</li>
+            {% else %}
+            <li>No members yet.</li>
+            {% endfor %}
+        </ul>
+
+        <footer>Made with ❤️, ☕ and ✨ | © 2025 LibraryLite</footer>
+    </div>
+</div>
+
+<script src="/static/js/script.js"></script>
+</body>
+</html>
